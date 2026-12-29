@@ -90,42 +90,67 @@ const MELODIA = [
   [67, .75], [67, .25], [79, 1], [76, 1], [72, 1], [71, 1], [69, 2],
   [77, .75], [77, .25], [76, 1], [72, 1], [74, 1], [72, 3]
 ];
-let audio, suena = false, espera, paso = 0;
-function nota(midi, dur = 1, vol = 0.12) {
-  if (!audio) return;
-  const t = audio.currentTime;
-  const f = 440 * 2 ** ((midi - 69) / 12);
-  for (const [mult, v] of [[1, vol], [3, vol / 6]]) {
-    const o = audio.createOscillator(), g = audio.createGain();
-    o.frequency.value = f * mult;
-    g.gain.setValueAtTime(v, t);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + dur + 0.5);
-    o.connect(g).connect(audio.destination);
-    o.start(t); o.stop(t + dur + 0.6);
+/* La melodía se genera como archivo WAV y suena en un <audio>: en iPhone, el audio
+   web directo se queda mudo cuando el interruptor lateral está en silencio. */
+function crearMelodia() {
+  const hz = 22050, pulso = 0.48;
+  const total = MELODIA.reduce((s, [, d]) => s + d, 0) * pulso + 1.5;
+  const onda = new Float32Array(Math.ceil(total * hz));
+  let inicio = 0;
+  for (const [midi, d] of MELODIA) {
+    const w = 2 * Math.PI * 440 * 2 ** ((midi + 12 - 69) / 12) / hz;
+    const desde = Math.round(inicio * hz);
+    const n = Math.min(Math.round((d * pulso + 0.9) * hz), onda.length - desde);
+    for (let i = 0; i < n; i++) {
+      const vol = Math.min(1, i / 90) * Math.exp(-4 * i / hz) * Math.min(1, (n - i) / 400);
+      onda[desde + i] += vol * (Math.sin(w * i) + Math.sin(3 * w * i) / 6) * 0.3;
+    }
+    inicio += d * pulso;
   }
+  const v = new DataView(new ArrayBuffer(44 + onda.length * 2));
+  const txt = (p, s) => { for (let i = 0; i < s.length; i++) v.setUint8(p + i, s.charCodeAt(i)); };
+  txt(0, 'RIFF'); v.setUint32(4, 36 + onda.length * 2, true); txt(8, 'WAVEfmt ');
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, hz, true); v.setUint32(28, hz * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+  txt(36, 'data'); v.setUint32(40, onda.length * 2, true);
+  onda.forEach((x, i) => v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, x)) * 32767, true));
+  return URL.createObjectURL(new Blob([v.buffer], { type: 'audio/wav' }));
 }
-function tocar() {
-  if (!suena) return;
-  const [n, d] = MELODIA[paso];
-  nota(n + 12, d * 0.5, 0.07);
-  paso = (paso + 1) % MELODIA.length;
-  espera = setTimeout(tocar, d * 480 + (paso ? 0 : 1500));
+const cancion = new Audio(crearMelodia());
+cancion.loop = true;
+cancion.preload = 'auto';
+
+let audio, suena = false;
+function nota(midi, dur, vol) {
+  if (!audio) return;
+  const t = audio.currentTime, o = audio.createOscillator(), g = audio.createGain();
+  o.frequency.value = 440 * 2 ** ((midi - 69) / 12);
+  g.gain.setValueAtTime(vol, t);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur + 0.5);
+  o.connect(g).connect(audio.destination);
+  o.start(t); o.stop(t + dur + 0.6);
 }
+function marcarMusica(si) {
+  suena = si;
+  $('#musica').setAttribute('aria-pressed', si);
+}
+/* Debe llamarse directamente desde un toque: iPhone lo exige para permitir sonido. */
 function musica(encender) {
-  const Audio = window.AudioContext || window.webkitAudioContext;
-  if (!Audio) return;
-  audio ||= new Audio();
-  audio.resume();
-  clearTimeout(espera);
-  suena = encender;
-  $('#musica').setAttribute('aria-pressed', encender);
-  tocar();
+  marcarMusica(encender);
+  if (!encender) { cancion.pause(); return; }
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch {}
+  const p = cancion.play();
+  if (p) p.catch(() => { if (cancion.paused) marcarMusica(false); });
+  const Contexto = window.AudioContext || window.webkitAudioContext;
+  if (!Contexto) return;
+  if (!audio) audio = new Contexto();
+  if (audio.state !== 'running') audio.resume().catch(() => {});
 }
 const efecto = (n) => { if (suena) nota(n, 0.3, 0.1); };
 $('#musica').onclick = () => musica(!suena);
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden) clearTimeout(espera);
-  else if (suena) { clearTimeout(espera); tocar(); }
+  if (document.hidden) cancion.pause();
+  else if (suena) cancion.play().catch(() => marcarMusica(false));
 });
 
 /* ---------- Portada (?para=Familia López la personaliza) ---------- */
@@ -249,8 +274,8 @@ formulario.onsubmit = (e) => {
   const va = formulario.asiste.value === 'si';
   const n = Number($('#personas').value);
   const texto = va
-    ? `¡Hola! Soy ${nombre}. Confirmo que voy a la fiesta de Victoria y Nathali el domingo 3 de enero a las 3 de la tarde. ${n === 1 ? 'Va 1 persona' : `Vamos ${n} personas`}. 👑`
-    : `¡Hola! Soy ${nombre}. No podré ir a la fiesta de Victoria y Nathali, pero les deseo un feliz cumpleaños. 💛`;
+    ? `¡Hola! Soy ${nombre}. Confirmo que voy a la fiesta de Victoria y Nathalie el domingo 3 de enero a las 3 de la tarde. ${n === 1 ? 'Va 1 persona' : `Vamos ${n} personas`}. 👑`
+    : `¡Hola! Soy ${nombre}. No podré ir a la fiesta de Victoria y Nathalie, pero les deseo un feliz cumpleaños. 💛`;
   if (va) estallar('confeti', ancho / 2, alto / 2, 90, 450);
   window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`, '_blank', 'noopener');
 };

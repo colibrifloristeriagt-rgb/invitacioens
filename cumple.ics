@@ -1,11 +1,11 @@
 BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//Invitacion Victoria y Nathali//ES
+PRODID:-//Invitacion Victoria y Nathalie//ES
 BEGIN:VEVENT
 UID:cumple-victoria-nathali-20270103
 DTSTAMP:20261228T000000Z
 DTSTART:20270103T210000Z
-SUMMARY:Cumpleaños de Victoria y Nathali
-LOCATION:Lote 4 Manzana Q Sector 4\, Lomas de Santa Faz\, Zona 18
+SUMMARY:Cumpleaños de Victoria y Nathalie
+LOCATION:Lote 18 Manzana Q Sector 4\, Lomas de Santa Faz\, Zona 18
 END:VEVENT
 END:VCALENDAR
