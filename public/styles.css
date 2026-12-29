@@ -25,13 +25,33 @@ section { position: relative; padding: 5rem 1.25rem; }
 
 /* Portada */
 #portada { display: none; }
-.js #portada { display: grid; place-items: center; position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 20; overflow: hidden; }
-.puerta { position: absolute; top: 0; bottom: 0; width: 50%; display: grid; place-items: center; transition: transform 1.5s cubic-bezier(.7, 0, .25, 1); }
-.puerta::after { content: ''; position: absolute; top: 14px; right: 14px; bottom: 14px; left: 14px; border: 3px solid var(--oro); border-radius: 12px; }
-.puerta svg { width: min(74%, 260px); margin-bottom: 52vh; }
-.izq { left: 0; background: radial-gradient(circle at 50% 24%, #d23c55, var(--rojo) 60%); }
-.der { right: 0; background: radial-gradient(circle at 50% 24%, #1f6a62, var(--pantano) 60%); }
-.portada-texto { position: relative; text-align: center; padding: 1rem; transition: opacity .35s, transform .5s; }
+.js #portada { display: grid; grid-template: minmax(0, 1fr) auto minmax(0, .45fr) / repeat(2, minmax(0, 1fr)); position: fixed; inset: 0; z-index: 20; overflow: hidden; }
+.puerta { position: relative; grid-row: 1 / -1; display: grid; grid-template-rows: subgrid; transition: transform 1.5s cubic-bezier(.7, 0, .25, 1); }
+.puerta::after { content: ''; position: absolute; inset: clamp(6px, 2vw, 14px); border: 3px solid var(--oro); border-radius: 12px; pointer-events: none; }
+.izq { grid-column: 1; background: linear-gradient(#8f1c3a, #d9535a 32%, #f6a274 56%, #ffc79a 70%); }
+.der { grid-column: 2; background: radial-gradient(circle at 50% 24%, #2b6f76aa, transparent min(90%, 420px)), linear-gradient(#081f33, #11475a 48%, #2a7f78 72%); }
+/* Escenarios de la portada */
+.puerta { overflow: hidden; }
+.puerta::after { z-index: 2; }
+.suelo, .techo, .colgantes { position: absolute; pointer-events: none; }
+.suelo { left: 0; bottom: 0; width: 100%; height: 58%; }
+.techo { top: 0; left: 0; width: min(88%, 330px); }
+.der .techo { left: auto; right: 0; transform: scaleX(-1); }
+.colgantes { top: 0; right: 7%; width: min(40%, 170px); }
+.estrellas, .luna { position: absolute; pointer-events: none; }
+.estrellas { top: 0; left: 0; width: 100%; height: 55%; }
+.luna { top: 24%; left: 50%; width: min(105%, 330px); transform: translate(-50%, -50%); }
+.nube { animation: flotar 9s ease-in-out infinite; }
+@keyframes flotar { 50% { transform: translateX(14px); } }
+.sol { transform-origin: 300px 96px; animation: brillo 5s ease-in-out infinite; }
+@keyframes brillo { 50% { transform: scale(1.06); } }
+.reflejo { transform-origin: 300px 0; animation: ondear 4s ease-in-out infinite; }
+@keyframes ondear { 50% { transform: scaleX(.86); } }
+.farolito { animation: mecer 4s ease-in-out infinite; }
+.farolito + .farolito { animation-delay: -2s; }
+.lucecita { animation: titilar 3s ease-in-out infinite; }
+@keyframes titilar { 50% { opacity: .15; transform: translateY(-10px); } }
+.portada-texto { z-index: 3; grid-area: 2 / 1 / 3 / -1; place-self: center; position: relative; text-align: center; padding: 1rem; transition: opacity .35s, transform .5s; }
 #para { font: 400 clamp(1.7rem, 7vw, 2.8rem)/1.2 var(--titulo); color: var(--crema); background: var(--ciruela); border: 3px solid var(--oro); border-radius: 18px; padding: 1rem 1.4rem 2.6rem; max-width: 19ch; text-wrap: balance; overflow-wrap: anywhere; }
 #abrir { margin-top: -1.8rem; min-height: 60px; padding: .5rem 2rem; border: 0; border-radius: 60px; background: var(--oro); color: var(--ciruela); font-weight: 700; font-size: 1.35rem; animation: latido 1.6s ease-in-out infinite; }
 .abriendo .izq { transform: translateX(-101%); }
@@ -44,17 +64,26 @@ section { position: relative; padding: 5rem 1.25rem; }
 #musica[aria-pressed=false] { text-decoration: line-through; opacity: .85; }
 
 /* Inicio */
-.inicio { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding-block: 2rem; background: linear-gradient(#fff0d6, #ffd0c2 60%, #f9b0b4); }
-.grande { font-size: 1.3rem; }
-h1 { font-size: clamp(3.4rem, 13vw, 7rem); line-height: .95; margin: .4rem 0 1rem; }
-h1 span:first-child { color: var(--rojo); }
-h1 span:last-child { color: #17635b; }
-h1 i { font-style: normal; font-size: .5em; }
+.inicio { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding-block: 2rem; overflow: hidden; color: var(--crema); background: linear-gradient(90deg, #8f1c3a, #93304a 28%, #3c2350 52%, #0e3247 76%, #081f33); }
+.inicio::before { content: ''; position: absolute; top: 0; right: 0; bottom: 0; left: 0; background: linear-gradient(90deg, #f6a274, #f6a27400 58%); -webkit-mask-image: linear-gradient(transparent 12%, #000 75%); mask-image: linear-gradient(transparent 12%, #000 75%); }
+.inicio > * { position: relative; }
+.inicio .paisaje { position: absolute; top: 0; right: 0; bottom: 0; left: 0; pointer-events: none; }
+.tierra { position: absolute; left: 0; bottom: 0; width: 100%; height: 62%; }
+.inicio .estrellas { left: 45%; width: 55%; height: 60%; }
+.inicio .luna { top: 13%; left: 92%; width: clamp(150px, 15vw, 270px); }
+.inicio .colgantes { left: 19%; right: auto; width: clamp(80px, 7vw, 130px); }
+.inicio .techo { width: clamp(150px, 20vw, 330px); }
+.inicio .techo ~ .techo { left: auto; right: 0; transform: scaleX(-1); }
+.grande { font-size: clamp(1.2rem, 4.6vw, 1.7rem); text-shadow: 0 2px 8px #000a; }
+.nombres { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; column-gap: .2em; width: 100%; font-size: clamp(3.3rem, 9vw, 7rem); line-height: 1.05; margin: .5rem 0 1.25rem; }
+.nombre { padding: .08em .04em; background: linear-gradient(#fff3c4 15%, #f3bd3e 55%, #d9922b 90%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.nombres .union { font: .48em var(--titulo); color: var(--crema); }
+.nombres { filter: drop-shadow(0 3px 5px #000a); }
 .pareja { display: flex; justify-content: center; width: min(100%, 640px); }
-.pareja svg { width: 53%; max-height: 46vh; margin-inline: -2%; animation: mecer 4s ease-in-out infinite; transform-origin: 50% 95%; }
+.pareja svg { width: 50%; min-width: 0; height: auto; max-height: 46vh; animation: mecer 4s ease-in-out infinite; transform-origin: 50% 95%; }
 .pareja svg:last-child { animation-delay: -2s; }
 @keyframes mecer { 0%, 100% { transform: rotate(-1.5deg); } 50% { transform: rotate(1.5deg); } }
-.fecha { margin-top: 1.2rem; font-weight: 700; font-size: clamp(1.2rem, 5vw, 1.6rem); }
+.fecha { margin-top: 1.2rem; padding: .5rem 1.6rem; border: 3px solid var(--oro); border-radius: 60px; background: var(--ciruela); color: var(--crema); font-weight: 700; font-size: clamp(1.05rem, 4.5vw, 1.6rem); }
 
 /* Princesas */
 .princesa { max-width: 980px; margin: auto; display: grid; gap: 1.5rem; align-items: center; text-align: center; }
@@ -65,8 +94,8 @@ h1 i { font-style: normal; font-size: .5em; }
 .princesa p { max-width: 34ch; margin-inline: auto; }
 .princesa .rol { font-size: 1.5rem; font-weight: 700; margin-bottom: .7rem; }
 .princesa .frase { min-height: 2.4em; margin-top: .8rem; font: 400 1.5rem/1.2 var(--titulo); }
-.victoria { background: linear-gradient(#f9b0b4, #f795a6); padding-bottom: 9rem; }
-.victoria h2, .victoria .frase { color: #8a1029; }
+.victoria { background: linear-gradient(#5f1231, #8f1c3a 55%, #b5384c); color: var(--crema); padding-bottom: 9rem; }
+.victoria h2, .victoria .frase { color: #ffd9a0; }
 .nathali { background: linear-gradient(#1c5f5b, var(--pantano)); color: var(--crema); }
 .nathali h2, .nathali .frase { color: #d5ec8f; }
 .orilla { position: absolute; left: 0; bottom: calc(100% - 1px); width: 100%; height: 90px; fill: #1c5f5b; }
@@ -121,8 +150,13 @@ form .boton { background: var(--rojo); border-color: var(--rojo); color: #fff; m
   .invertida .personaje { order: 2; }
   .datos { grid-template-columns: 1fr 1fr; }
 }
+@media (max-width: 600px) {
+  .suelo { height: 68%; }
+  .tierra { height: 65%; }
+  .inicio .luna { top: 13%; left: 82%; }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  #abrir, .pareja svg, .farol, .personaje.salta svg, #tortuga.salta svg { animation: none; }
+  .nube, .sol, .reflejo, .farolito, .lucecita, #abrir, .pareja svg, .farol, .personaje.salta svg, #tortuga.salta svg { animation: none; }
   .puerta, .portada-texto, .boton { transition: none; }
 }

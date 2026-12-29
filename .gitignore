@@ -25,3 +25,7 @@ desktop.ini
 
 # Cloudflare
 .wrangler/
+
+# Material local que no se publica
+respaldo-local/
+public/imagenes/
