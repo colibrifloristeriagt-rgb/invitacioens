@@ -75,21 +75,24 @@ section { position: relative; padding: 5rem 1.25rem; }
 .inicio .techo { width: clamp(150px, 20vw, 330px); }
 .inicio .techo ~ .techo { left: auto; right: 0; transform: scaleX(-1); }
 .grande { font-size: clamp(1.2rem, 4.6vw, 1.7rem); text-shadow: 0 2px 8px #000a; }
-.nombres { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; column-gap: .2em; width: 100%; font-size: clamp(3.3rem, 9vw, 7rem); line-height: 1.05; margin: .5rem 0 1.25rem; }
-.nombre { padding: .08em .04em; background: linear-gradient(#fff3c4 15%, #f3bd3e 55%, #d9922b 90%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.nombres { display: flex; align-items: center; justify-content: center; column-gap: .2em; width: 100%; font-size: clamp(1.6rem, 7.9vw, 6.2rem); line-height: 1.05; margin: .5rem 0 1.25rem; }
+.nombres img { display: block; min-width: 0; height: auto; }
+.nombre-victoria { width: 4.75em; }
+.nombre-nathalie { width: 5.2em; }
 .nombres .union { font: .48em var(--titulo); color: var(--crema); }
-.nombres { filter: drop-shadow(0 3px 5px #000a); }
+.nombres img { filter: drop-shadow(0 3px 8px #0009); }
 .pareja { display: flex; justify-content: center; width: min(100%, 640px); }
-.pareja svg { width: 50%; min-width: 0; height: auto; max-height: 46vh; animation: mecer 4s ease-in-out infinite; transform-origin: 50% 95%; }
-.pareja svg:last-child { animation-delay: -2s; }
+.pareja img { width: 50%; min-width: 0; height: auto; aspect-ratio: 4 / 5; max-height: 46vh; object-fit: contain; animation: mecer 4s ease-in-out infinite; transform-origin: 50% 95%; }
+.pareja img:last-child { animation-delay: -2s; }
 @keyframes mecer { 0%, 100% { transform: rotate(-1.5deg); } 50% { transform: rotate(1.5deg); } }
 .fecha { margin-top: 1.2rem; padding: .5rem 1.6rem; border: 3px solid var(--oro); border-radius: 60px; background: var(--ciruela); color: var(--crema); font-weight: 700; font-size: clamp(1.05rem, 4.5vw, 1.6rem); }
 
 /* Princesas */
 .princesa { max-width: 980px; margin: auto; display: grid; gap: 1.5rem; align-items: center; text-align: center; }
 .personaje { background: none; border: 0; border-radius: 30px; width: min(100%, 390px); margin: auto; }
-.personaje svg { display: block; width: 100%; }
-.personaje.salta svg { animation: salto .7s ease-out; }
+.personaje img { display: block; width: 100%; aspect-ratio: 4 / 5; height: auto; object-fit: contain; }
+.personaje .poster-personaje { width: min(100%, 320px); aspect-ratio: auto; margin-inline: auto; border-radius: 14px; }
+.personaje.salta img { animation: salto .7s ease-out; }
 @keyframes salto { 30% { transform: translateY(-28px) rotate(-4deg); } 60% { transform: translateY(0) rotate(3deg); } 80% { transform: translateY(-8px); } }
 .princesa p { max-width: 34ch; margin-inline: auto; }
 .princesa .rol { font-size: 1.5rem; font-weight: 700; margin-bottom: .7rem; }
@@ -157,6 +160,6 @@ form .boton { background: var(--rojo); border-color: var(--rojo); color: #fff; m
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .nube, .sol, .reflejo, .farolito, .lucecita, #abrir, .pareja svg, .farol, .personaje.salta svg, #tortuga.salta svg { animation: none; }
+  .nube, .sol, .reflejo, .farolito, .lucecita, #abrir, .pareja img, .farol, .personaje.salta img, #tortuga.salta svg { animation: none; }
   .puerta, .portada-texto, .boton { transition: none; }
 }

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="619" height="124" viewBox="0 0 619 124">
+  <defs>
+    <linearGradient id="dorado" x1="0" y1="10" x2="0" y2="114" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff3c0"/>
+      <stop offset=".25" stop-color="#edbc67"/>
+      <stop offset=".43" stop-color="#be7a36"/>
+      <stop offset=".57" stop-color="#f6d68e"/>
+      <stop offset=".84" stop-color="#d29a50"/>
+      <stop offset="1" stop-color="#9c602d"/>
+    </linearGradient>
+    <linearGradient id="luz" x1="0" y1="5" x2="0" y2="116" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff9da"/>
+      <stop offset=".67" stop-color="#f6d89d"/>
+      <stop offset="1" stop-color="#b27840"/>
+    </linearGradient>
+    <path id="a" fill-rule="evenodd" d="M80 108Q89 105 94 95L126 17Q127 13 130 12L161 94Q165 105 174 107Q177 108 176 111H143Q140 110 142 108Q151 106 150 101L141 77H109L101 99Q99 105 111 107Q114 109 111 111H80Q77 110 80 108ZM112 70H138L125 36Z"/>
+    <path id="i" d="M415 25Q413 23 415 22H450Q453 23 450 25Q438 27 438 34V98Q438 106 450 108Q453 110 450 111H415Q412 110 415 108Q426 106 426 98V34Q426 27 415 25Z"/>
+    <g id="nombre">
+      <path d="M7 18H32Q35 19 33 21Q27 24 32 29L72 86V32Q72 24 61 22Q58 21 60 18H91Q94 20 91 22Q80 24 80 32V98Q80 108 89 111Q92 113 89 116Q74 114 63 101L23 44V98Q23 106 35 108Q38 110 35 111H5Q2 110 5 108Q16 105 16 98V35Q16 24 6 22Q3 21 7 18Z"/>
+      <use href="#a" transform="translate(9)"/>
+      <path transform="translate(13)" d="M169 22Q183 25 204 25Q227 25 240 22L241 42Q240 45 238 42Q234 31 225 31H211V98Q211 106 223 108Q226 110 223 111H187Q184 110 187 108Q199 106 199 98V31H185Q176 31 171 42Q169 45 167 42Z"/>
+      <path transform="translate(21)" d="M236 23H270Q273 24 270 26Q259 27 259 35V60H293V35Q293 28 282 26Q279 24 282 23H316Q319 24 316 26Q305 28 305 35V98Q305 106 316 108Q319 110 316 111H282Q279 110 282 108Q293 106 293 98V67H259V98Q259 106 270 108Q273 110 270 111H236Q233 110 236 108Q247 106 247 98V35Q247 28 236 26Q233 24 236 23Z"/>
+      <use href="#a" transform="translate(262)"/>
+      <path transform="translate(68)" d="M375 21H410Q413 22 410 25Q398 27 398 35V100Q398 105 403 105H423Q433 105 438 91Q440 88 442 91L437 111H374Q371 110 374 108Q386 106 386 98V35Q386 27 375 25Q372 23 375 21Z"/>
+      <use href="#i" transform="translate(91)"/>
+      <path transform="translate(93)" d="M451 22H512L513 39Q512 43 509 40Q506 29 500 29H474V61H494Q502 61 504 53Q506 50 508 53V76Q506 79 504 76Q502 68 494 68H474V99Q474 105 480 105H502Q514 105 520 92Q523 89 524 92L518 111H451Q448 110 451 108Q462 106 462 98V35Q462 27 451 25Q448 23 451 22Z"/>
+    </g>
+  </defs>
+  <use href="#nombre" transform="translate(0 2)" fill="#593321" stroke="#593321" stroke-width="1.65" stroke-linejoin="round"/>
+  <use href="#nombre" fill="url(#dorado)" stroke="#78441e" stroke-width="1.6" stroke-linejoin="round" paint-order="stroke fill"/>
+  <use href="#nombre" fill="none" stroke="url(#luz)" stroke-width=".85" stroke-linejoin="round"/>
+</svg>

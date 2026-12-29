@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 124" width="480" height="124">
+  <defs>
+    <linearGradient id="oro" x1="0" y1="8" x2="0" y2="116" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff1ac"/>
+      <stop offset=".4" stop-color="#edc35e"/>
+      <stop offset=".7" stop-color="#cc9135"/>
+      <stop offset=".88" stop-color="#e9b751"/>
+      <stop offset="1" stop-color="#9b5524"/>
+    </linearGradient>
+    <linearGradient id="canto" x1="0" y1="5" x2="0" y2="116" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff6ce"/>
+      <stop offset=".56" stop-color="#efce7a"/>
+      <stop offset="1" stop-color="#8e4e23"/>
+    </linearGradient>
+    <g id="letras">
+      <path d="M5 9 28 14Q23 17 27 28L48 86 70 27Q76 12 72 5L92 12Q84 18 78 33L43 116 13 30Q8 15 5 9Z"/>
+      <path d="M86 31 111 28Q104 33 104 40L103 93Q103 102 111 106L86 105Q92 100 92 92L93 41Q93 34 86 31Z"/>
+      <path d="M174 34 171 54Q164 38 151 40C135 43 127 56 127 73C127 92 136 103 149 103Q163 103 174 90L172 102Q164 110 148 110C126 110 113 96 113 74C113 50 128 33 149 33Q163 33 171 38Z"/>
+      <path d="M170 24Q195 29 222 24L246 20 240 43Q236 31 227 32L215 34 213 94Q213 106 222 111L194 111Q201 105 201 93L203 35 186 36Q176 37 170 47Z"/>
+      <path fill-rule="evenodd" d="M269 30C291 29 304 45 304 67C304 92 288 109 267 109C246 109 234 94 234 72C234 48 248 31 269 30ZM267 37C253 39 247 53 247 72C247 91 254 102 267 102C281 102 291 88 291 68C291 49 282 36 267 37Z"/>
+      <path fill-rule="evenodd" d="M304 34 330 30C350 27 362 35 361 48C360 60 352 67 342 71C352 86 363 104 374 108Q381 111 387 107Q382 118 371 117C358 116 348 103 339 89L329 74 323 74 322 94Q322 104 330 108L304 107Q311 102 311 92L311 46Q311 38 304 34ZM324 38 323 67C338 66 347 59 348 48C348 39 341 35 333 36Z"/>
+      <path d="M370 31 396 28Q390 33 389 41L388 91Q388 101 396 105L370 105Q377 100 377 92L378 41Q378 34 370 31Z"/>
+      <path fill-rule="evenodd" d="M392 105Q400 100 406 85L432 19 439 11 471 91Q475 100 479 103L453 105Q459 101 455 90L449 75 419 76 413 94Q410 102 416 107ZM422 69 446 68 435 38Z"/>
+    </g>
+  </defs>
+  <use href="#letras" transform="translate(0 1.7)" fill="#38231a" stroke="#38231a" stroke-width="1.6" stroke-linejoin="round"/>
+  <use href="#letras" fill="url(#oro)" stroke="#4e2c19" stroke-width="1.65" stroke-linejoin="round" paint-order="stroke fill"/>
+  <use href="#letras" fill="none" stroke="url(#canto)" stroke-width=".65" stroke-linejoin="round"/>
+</svg>
